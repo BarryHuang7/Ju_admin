@@ -24,6 +24,8 @@ const routes: Array<RouteRecordRaw> = [
       title: 'Video',
       icon: renderIcon(PlayCircleOutlined),
       sort: 9,
+      disabled: true,
+      hidden: true,
     },
     children: [
       {

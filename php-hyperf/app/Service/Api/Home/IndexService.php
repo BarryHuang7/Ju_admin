@@ -48,7 +48,7 @@ class IndexService
                     DB::raw("date_format(date, '%m-%d') as day"),
                     DB::raw('count(DISTINCT ip) as number')
                 )
-                ->where('user_id', '!=', 1)
+                ->where('member_id', '!=', 1)
                 ->where('date', '>=', $where_month.'-01')
                 ->groupBy('date')
                 ->orderBy('date')
@@ -114,13 +114,13 @@ class IndexService
 
             $number = LoginInfo::query()
                 ->where('date', $date)
-                ->where('user_id', '!=', 1)
+                ->where('member_id', '!=', 1)
                 ->distinct('ip')
                 ->count('ip');
 
             // 累计访客
             $cumulativeNumber = LoginInfo::query()
-                ->where('user_id', '!=', 1)
+                ->where('member_id', '!=', 1)
                 ->distinct('ip')
                 ->count('ip');
 

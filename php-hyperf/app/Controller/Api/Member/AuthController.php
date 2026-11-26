@@ -8,6 +8,7 @@ use App\Controller\AbstractController;
 use App\Service\UtilsService;
 use App\Service\Api\Member\AuthService;
 use App\Validation\Api\LoginRequest;
+use App\Validation\Api\SendEmailRequest;
 use Hyperf\Di\Annotation\Inject;
 use Psr\Http\Message\ResponseInterface as PsrResponseInterface;
 
@@ -56,6 +57,19 @@ class AuthController extends AbstractController
         $headerVerifyCode = $this->request->header('VerifyCode') ?: '';
 
         $result = $this->authService->getVerificationCode($headerVerifyCode);
+
+        return $this->returnData($result);
+    }
+
+    /**
+     * 发送测试邮箱
+     */
+    public function sendEmail(SendEmailRequest $request): PsrResponseInterface
+    {
+        $emails = $request->input('emails');
+        $ip = $this->utilsService->getClientRealIp($this->request);
+
+        $result = $this->authService->sendEmail($emails, $ip);
 
         return $this->returnData($result);
     }

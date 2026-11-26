@@ -358,7 +358,7 @@ export const httpOctane = createAxios({
  */
 export const httpHyperf = createAxios({
   timeout: 60 * 1000,
-  authenticationScheme: 'Bearer',
+  authenticationScheme: '',
   headers: { 'Content-Type': ContentTypeEnum.JSON },
   requestOptions: {
     apiUrl: globSetting.apiUrl,

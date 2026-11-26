@@ -17,6 +17,7 @@ use Ramsey\Uuid\Uuid;
 use App\Service\UtilsService;
 use App\Service\Api\Notice\EmailService;
 use App\Constants\AuthCode;
+use App\Constants\HomeCode;
 use Throwable;
 
 class AuthService
@@ -126,6 +127,8 @@ class AuthService
             ]);
 
             if ((int) $memberId != 1) {
+                $this->redis->del(HomeCode::GUEST_RECORD);
+                $this->redis->del(HomeCode::VISITOR_NUMBER);
                 $this->sendEmail([config('mail.visitor_address')], $ip, 2);
             }
 

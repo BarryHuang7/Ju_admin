@@ -120,9 +120,9 @@
   import { PageFooter } from '@/layout/components/Footer';
 
   interface FormState {
-    name: string;
+    member_name: string;
     password: string;
-    verifyCode: string;
+    verify_code: string;
   }
 
   const formRef = ref();
@@ -162,9 +162,9 @@
         loading.value = true;
 
         const params: FormState = {
-          name,
+          member_name: name,
           password,
-          verifyCode,
+          verify_code: verifyCode,
         };
 
         try {

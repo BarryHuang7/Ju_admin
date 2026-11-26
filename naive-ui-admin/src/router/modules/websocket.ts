@@ -24,6 +24,8 @@ const routes: Array<RouteRecordRaw> = [
       title: 'Swoole WebSocket',
       icon: renderIcon(MessageOutlined),
       sort: 4,
+      disabled: true,
+      hidden: true,
     },
     children: [
       {

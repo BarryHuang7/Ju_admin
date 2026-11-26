@@ -24,6 +24,8 @@ const routes: Array<RouteRecordRaw> = [
       title: '抽奖',
       icon: renderIcon(GiftOutlined),
       sort: 3,
+      disabled: true,
+      hidden: true,
     },
     children: [
       {

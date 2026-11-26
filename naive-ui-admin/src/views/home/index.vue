@@ -30,26 +30,26 @@
       <p c-green>功能列表：</p>
       <div>
         <div class="mt-20">前端语言是：vue 3 + typescript + naive-ui + tailwind</div>
-        <div class="mt-20">
-          后端语言是：PHP 8.2 + Laravel 12 + Hyperf 3.2 + Golang 1.27.1 Gin框架
-        </div>
+        <div class="mt-20">后端语言是：PHP 8.5.12 + Hyperf 3.2 + Golang 1.27.1 Gin框架</div>
         <div class="mt-20">
           GitHub地址：
-          <a href="https://github.com/BarryHuang7/" target="_blank">https://github.com/BarryHuang7/</a>
+          <a href="https://github.com/BarryHuang7/" target="_blank">
+            https://github.com/BarryHuang7/
+          </a>
         </div>
 
         <div class="mt-20">
-          <n-button type="info" @click="skip(1)" class="md:mt-10 mr-10">图片列表</n-button>
-          <n-button type="info" @click="skip(2)" class="mt-20 md:mt-10 mr-10">聊天室</n-button>
-          <n-button type="info" @click="skip(3)" class="mt-20 md:mt-10 mr-10">直播弹幕</n-button>
+          <!-- <n-button type="info" @click="skip(1)" class="md:mt-10 mr-10">图片列表</n-button> -->
+          <!-- <n-button type="info" @click="skip(2)" class="mt-20 md:mt-10 mr-10">聊天室</n-button> -->
+          <!-- <n-button type="info" @click="skip(3)" class="mt-20 md:mt-10 mr-10">直播弹幕</n-button> -->
           <n-button type="info" @click="skip(4)" class="mt-20 md:mt-10 mr-10">发送邮箱</n-button>
-          <n-button type="info" @click="skip(5)" class="mt-20 md:mt-10 mr-10">
+          <!-- <n-button type="info" @click="skip(5)" class="mt-20 md:mt-10 mr-10">
             通义千问chat
-          </n-button>
-          <n-button type="info" @click="skip(6)" class="mt-20 md:mt-10 mr-10">
+          </n-button> -->
+          <!-- <n-button type="info" @click="skip(6)" class="mt-20 md:mt-10 mr-10">
             模拟商品秒杀
-          </n-button>
-          <n-button type="info" @click="skip(7)" class="mt-20 md:mt-10 mr-10">视频</n-button>
+          </n-button> -->
+          <!-- <n-button type="info" @click="skip(7)" class="mt-20 md:mt-10 mr-10">视频</n-button> -->
           <n-button type="info" @click="skip(8)" class="mt-20 md:mt-10 mr-10">测试Go接口</n-button>
         </div>
 
@@ -188,27 +188,27 @@
    */
   const skip = (type: number) => {
     switch (type) {
-      case 1:
-        router.push('/image/image-list');
-        break;
-      case 2:
-        router.push('/websocket/chat-room');
-        break;
-      case 3:
-        router.push('/websocket/bullet-chat');
-        break;
+      // case 1:
+      //   router.push('/image/image-list');
+      //   break;
+      // case 2:
+      //   router.push('/websocket/chat-room');
+      //   break;
+      // case 3:
+      //   router.push('/websocket/bullet-chat');
+      //   break;
       case 4:
         router.push('/email/index');
         break;
-      case 5:
-        router.push('/qwen/index');
-        break;
-      case 6:
-        router.push('/order/index');
-        break;
-      case 7:
-        router.push('/video/vido-upload');
-        break;
+      // case 5:
+      //   router.push('/qwen/index');
+      //   break;
+      // case 6:
+      //   router.push('/order/index');
+      //   break;
+      // case 7:
+      //   router.push('/video/vido-upload');
+      //   break;
       case 8:
         hello().then((res: any) => {
           const data: any = res.data;
@@ -244,7 +244,7 @@
         /**
          * 获取访客图表数据
          */
-        const guestRecord = data?.guestRecord?.data;
+        const guestRecord = data?.guestRecord;
 
         if (guestRecord) {
           chartTitle.value = guestRecord.month + ' 访客记录';
@@ -255,7 +255,7 @@
         /**
          * 获取今日访客数
          */
-        const visitorNumber = data?.visitorNumber?.data;
+        const visitorNumber = data?.visitorNumber;
 
         if (visitorNumber) {
           todayNumberOfLogins.value = visitorNumber.number || 0;

@@ -1,4 +1,4 @@
-import { http, httpBlob, httpTwo } from '@/utils/http/axios';
+import { http, httpBlob, httpTwo, httpHyperf } from '@/utils/http/axios';
 
 export interface BasicResponseModel<T = any> {
   data: T;
@@ -27,9 +27,9 @@ export function getUserInfo() {
  * @description: 用户登录
  */
 export function login(params, headerVerifyCode) {
-  return httpTwo.request<BasicResponseModel>(
+  return httpHyperf.request<BasicResponseModel>(
     {
-      url: '/login/verification',
+      url: '/login',
       method: 'POST',
       params,
       headers: {
@@ -62,9 +62,9 @@ export function changePassword(params, uid) {
  * @description: 用户登出
  */
 export function logout() {
-  return httpTwo.request({
-    url: '/login/loginOut',
-    method: 'GET',
+  return httpHyperf.request({
+    url: '/logout',
+    method: 'POST',
   });
 }
 
@@ -72,8 +72,8 @@ export function logout() {
  * @description: 获取登录验证码
  */
 export function getVerificationCode(headerVerifyCode) {
-  return httpBlob.request({
-    url: '/login/getVerificationCode',
+  return httpHyperf.request({
+    url: '/verification-code',
     method: 'GET',
     headers: {
       VerifyCode: headerVerifyCode,

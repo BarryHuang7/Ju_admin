@@ -24,6 +24,7 @@ const routes: Array<RouteRecordRaw> = [
       title: '图片',
       icon: renderIcon(TableOutlined),
       sort: 2,
+      hidden: true,
     },
     children: [
       {

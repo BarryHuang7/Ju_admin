@@ -1,7 +1,7 @@
-import { httpTwo } from '@/utils/http/axios';
+import { httpHyperf } from '@/utils/http/axios';
 
 export function sendEmail(params) {
-  return httpTwo.request({
+  return httpHyperf.request({
     url: '/sendEmail',
     method: 'POST',
     params,

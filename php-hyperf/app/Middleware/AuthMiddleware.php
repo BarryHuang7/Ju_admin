@@ -46,6 +46,17 @@ class AuthMiddleware implements MiddlewareInterface
         $method = $request->getMethod();
         $ip = $this->utilsService->getClientRealIp($request);
 
+        // 路由黑名单
+        $blacklist = [
+            '193.8.186.29'
+        ];
+        if (in_array($ip, $blacklist, true)) {
+            return $this->response->json([
+                'code' => 403,
+                'msg' => 'Forbidden'
+            ])->withStatus(403);
+        }
+
         // 路由白名单，直接放行
         $whitelist = [
             '/api/login',

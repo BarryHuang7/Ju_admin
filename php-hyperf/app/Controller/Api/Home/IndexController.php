@@ -19,20 +19,21 @@ class IndexController extends AbstractController
     protected IndexService $indexService;
 
     /**
-     * 获取访客记录
+     * 获取访客记录、今日访客数
      */
-    public function guestRecord(): PsrResponseInterface
+    public function getIndexInfo(): PsrResponseInterface
     {
-        $result = $this->indexService->guestRecord();
-        return $this->returnData($result);
-    }
+        $guestRecord = $this->indexService->guestRecord();
+        $visitorNumber = $this->indexService->getVisitorNumber();
 
-    /**
-     * 获取今日访客数
-     */
-    public function getVisitorNumber(): PsrResponseInterface
-    {
-        $result = $this->indexService->getVisitorNumber();
-        return $this->returnData($result);
+        return $this->returnData([
+            'code' => 200,
+            'data' => [
+                'guestRecord' => $guestRecord,
+                'visitorNumber' => $visitorNumber,
+            ],
+            'msg' => 'Success',
+            'status' => 200
+        ]);
     }
 }

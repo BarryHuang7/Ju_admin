@@ -24,6 +24,7 @@ const routes: Array<RouteRecordRaw> = [
       title: 'AI',
       icon: renderIcon(RobotOutlined),
       sort: 7,
+      hidden: true,
     },
     children: [
       {

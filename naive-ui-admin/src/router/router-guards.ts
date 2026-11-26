@@ -15,6 +15,12 @@ export function createRouterGuards(router: Router) {
   const userStore = useUserStoreWidthOut();
   const asyncRouteStore = useAsyncRouteStoreWidthOut();
   router.beforeEach(async (to, from, next) => {
+    // 拦截禁止访问的路由
+    const isDisabled = to.matched.some((record) => record.meta?.disabled === true);
+    if (isDisabled) {
+      next({ path: '/', replace: true });
+    }
+
     const Loading = window['$loading'] || null;
     Loading && Loading.start();
     if (from.path === LOGIN_PATH && to.name === 'errorPage') {

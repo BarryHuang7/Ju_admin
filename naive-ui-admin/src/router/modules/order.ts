@@ -24,6 +24,7 @@ const routes: Array<RouteRecordRaw> = [
       title: '订单',
       icon: renderIcon(ThunderboltFilled),
       sort: 8,
+      hidden: true,
     },
     children: [
       {

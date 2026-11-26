@@ -66,7 +66,7 @@ export const useUserStore = defineStore({
           storage.set(CURRENT_USER, data, ex);
           storage.set(IS_LOCKSCREEN, false);
           this.setToken(data.token);
-          this.setUserInfo(data);
+          this.setUserInfo(data.member);
         }
         return Promise.resolve(response);
       } catch (e) {
@@ -116,8 +116,8 @@ export const useUserStore = defineStore({
       return Promise.resolve(
         getVerificationCode(headerVerifyCode).then((res) => {
           return {
-            verifycode: res.headers['verifycode'],
-            data: window.URL.createObjectURL(res.data),
+            verifycode: res.data.uuid,
+            data: res.data.img,
           };
         })
       );

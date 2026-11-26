@@ -22,10 +22,10 @@ Router::addGroup('/api', function () {
     Router::post('/create-checkout-session', 'App\Controller\Api\Stripe\StripeController@createCheckoutSession');
     // Stripe支付回调
     Router::post('/stripe/webhook', 'App\Controller\Api\WebHook\StripeController@handle');
-    // 获取访客记录
-    Router::get('/guestRecord', 'App\Controller\Api\Home\IndexController@guestRecord');
-    // 获取今日访客数
-    Router::get('/getVisitorNumber', 'App\Controller\Api\Home\IndexController@getVisitorNumber');
+    // 获取访客记录、今日访客数
+    Router::get('/getIndexInfo', 'App\Controller\Api\Home\IndexController@getIndexInfo');
+    // 发送测试邮箱
+    Router::post('/sendEmail', 'App\Controller\Api\Member\AuthController@sendEmail');
 });
 
 Router::addServer('ws', function () {
