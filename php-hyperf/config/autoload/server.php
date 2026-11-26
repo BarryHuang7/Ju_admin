@@ -33,6 +33,18 @@ return [
                 'enable_request_lifecycle' => false,
             ],
         ],
+        [
+            'name' => 'ws',
+            'type' => Server::SERVER_WEBSOCKET,
+            'host' => '0.0.0.0',
+            'port' => 9502,
+            'sock_type' => SWOOLE_SOCK_TCP,
+            'callbacks' => [
+                Event::ON_HAND_SHAKE => [Hyperf\WebSocketServer\Server::class, 'onHandShake'],
+                Event::ON_MESSAGE => [Hyperf\WebSocketServer\Server::class, 'onMessage'],
+                Event::ON_CLOSE => [Hyperf\WebSocketServer\Server::class, 'onClose'],
+            ],
+        ],
     ],
     'settings' => [
         Constant::OPTION_ENABLE_COROUTINE => true,
@@ -44,6 +56,15 @@ return [
         Constant::OPTION_MAX_REQUEST => 100000,
         Constant::OPTION_SOCKET_BUFFER_SIZE => 2 * 1024 * 1024,
         Constant::OPTION_BUFFER_OUTPUT_SIZE => 2 * 1024 * 1024,
+        // 异步重启：Worker 退出前会触发 WorkerExit 回调（WebSocketWorkerExitListener），
+        // 用于清理 Redis 中残留的 websocket 连接记录（php bin/hyperf.php stop / reload 时生效）
+        'reload_async' => true,
+        // Worker 退出时等待协程（清理逻辑）完成的最长时间，单位秒
+        'max_wait_time' => 10,
+        // 每 25 秒检查一次
+        'heartbeat_check_interval' => 25,
+        // 75 秒无响应则断开
+        'heartbeat_idle_time' => 75,
     ],
     'callbacks' => [
         Event::ON_WORKER_START => [WorkerStartCallback::class, 'onWorkerStart'],

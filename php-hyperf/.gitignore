@@ -12,5 +12,10 @@ vendor/
 .phpunit*
 *.cache
 .vscode/
+.claude/
 /phpstan.neon
 /phpunit.xml
+composer.lock
+composer
+composer.bat
+composer.phar

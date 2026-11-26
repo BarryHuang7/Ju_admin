@@ -10,4 +10,8 @@ declare(strict_types=1);
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
 return [
+    // 队列
+    Hyperf\AsyncQueue\Process\ConsumerProcess::class,
+    // 定时任务
+    Hyperf\Crontab\Process\CrontabDispatcherProcess::class,
 ];

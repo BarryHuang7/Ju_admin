@@ -11,6 +11,13 @@ declare(strict_types=1);
  */
 return [
     'http' => [
+        // 拦截器
         \App\Middleware\AuthMiddleware::class,
+        // 验证器
+        \Hyperf\Validation\Middleware\ValidationMiddleware::class,
+    ],
+    'ws' => [
+        // 拦截器
+        \App\Middleware\WSAuthMiddleware::class,
     ],
 ];

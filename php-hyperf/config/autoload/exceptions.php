@@ -10,12 +10,11 @@ declare(strict_types=1);
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
 use App\Exception\Handler\AppExceptionHandler;
-use Hyperf\HttpServer\Exception\Handler\HttpExceptionHandler;
 
 return [
     'handler' => [
         'http' => [
-            HttpExceptionHandler::class,
+            // 请求异常处理
             AppExceptionHandler::class,
         ],
     ],

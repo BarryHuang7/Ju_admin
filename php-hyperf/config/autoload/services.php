@@ -1,19 +1,14 @@
 <?php
 
 declare(strict_types=1);
-/**
- * This file is part of Hyperf.
- *
- * @link     https://www.hyperf.io
- * @document https://hyperf.wiki
- * @contact  group@hyperf.io
- * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
- */
+
+use function Hyperf\Support\env;
+
 return [
     'consumers' => [
         [
             // The service name, this name should as same as with the name of service provider.
-            'name' => 'YourServiceName',
+            'name' => 'JuService',
             // The service registry, if `nodes` is missing below, then you should provide this configs.
             'registry' => [
                 'protocol' => 'consul',

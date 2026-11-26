@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use GuzzleHttp\HandlerStack;
+use Hyperf\Di\Annotation\Inject;
 use Hyperf\Guzzle\ClientFactory;
-use Hyperf\Support\LoggerFactory;
+use App\Service\LoggerService;
 
 class GuzzleController
 {
+	#[Inject]
+    protected LoggerService $loggerService;
+
 	public function __construct(private ClientFactory $clientFactory) {}
 
     /**
@@ -22,7 +26,7 @@ class GuzzleController
 	 * @param HandlerStack|null $stack 连接池
 	 * @return array 返回解析后的数组结果
      */
-    public function request(string $method, string $url, array $headers = [], mixed $body = null, HandlerStack $stack = null): array
+    public function request(string $method, string $url, array $headers = [], mixed $body = null, ?HandlerStack $stack = null): array
     {
 		$config = [
 			// 总超时时间（秒）
@@ -89,7 +93,7 @@ class GuzzleController
 				'body' => $body
 			];
 		} catch (\Throwable $e) {
-            LoggerFactory::get()->error('HTTP请求失败', [
+            $this->loggerService->error('HTTP请求失败', [
                 'url' => $url,
                 'method' => $method,
                 'error' => $e->getMessage()

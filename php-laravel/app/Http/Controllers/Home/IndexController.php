@@ -110,7 +110,7 @@ class IndexController extends Controller
                 ->from('login_info')
                 ->where('user_id', '<>', 1)
                 ->groupBy('ip');
-        }, 't')->count();;
+        }, 't')->count();
 
         return response()->json([
             'code' => 200,
