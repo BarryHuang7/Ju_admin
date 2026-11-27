@@ -27,11 +27,12 @@ class WebSocketPushService
      * 推送消息给指定用户
      * @param int $memberId
      * @param array $data
+     * @param int $type
      * @param string $msg
      * @param string $logMsg
      * @return void
      */
-    public function pushToUser(int $memberId, array $data, string $msg = '', string $logMsg = ''): void
+    public function pushToUser(int $memberId, array $data, int $type, string $msg = '', string $logMsg = ''): void
     {
         try {
             $target = $this->redis->hGet(WebSocketCode::WEBSOCKET_USERS, (string) $memberId);
@@ -43,6 +44,7 @@ class WebSocketPushService
                 $this->sender->push($fd, json_encode([
                     'code' => 200,
                     'data' => $data,
+                    'type' => $type,
                     'msg' => $msg,
                 ]));
                 $websocketMsg = '成功';

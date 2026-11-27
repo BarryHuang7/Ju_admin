@@ -23,6 +23,9 @@
     //margin: 28px 0 24px 0;
     padding: 0 16px;
     text-align: center;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
 
     a {
       font-size: 14px;

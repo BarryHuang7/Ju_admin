@@ -12,7 +12,8 @@ use Hyperf\Redis\Redis;
 use Hyperf\WebSocketServer\Context as WsContext;
 use Throwable;
 use App\Constants\WebSocketCode;
-use App\Controller\Api\Stripe\StripeController;
+use App\Service\Api\Stripe\StripeService;
+use App\Service\Api\Member\MemberService;
 use App\Service\LoggerService;
 use App\Service\UtilsService;
 use App\Service\WebSocketService;
@@ -20,7 +21,10 @@ use App\Service\WebSocketService;
 class WebSocketController implements OnMessageInterface, OnOpenInterface, OnCloseInterface
 {
     #[Inject]
-    protected StripeController $stripeController;
+    protected StripeService $stripeService;
+
+    #[Inject]
+    protected MemberService $memberService;
 
     #[Inject]
     protected LoggerService $loggerService;
@@ -81,22 +85,30 @@ class WebSocketController implements OnMessageInterface, OnOpenInterface, OnClos
         ]);
 
         // 兜底轮询接口
-        // $dataArray = json_decode($data, true);
-        // if (!empty($dataArray['path']) && !empty($dataArray['params'])) {
-        //     $path = $dataArray['path'];
-        //     $params = $dataArray['params'];
+        $dataArray = json_decode($data, true);
+        if (!empty($dataArray['path']) && !empty($dataArray['params'])) {
+            $path = $dataArray['path'];
+            $params = $dataArray['params'];
 
-        //     switch ($path) {
-        //         // 检查订单状态
-        //         case 'checkOrderStatus':
-        //             if (!empty($params['order_no'])) {
-        //                 $orderNo = $params['order_no'];
-        //                 $result = $this->stripeController->getOrderStatus($orderNo);
-        //                 $server->push($fd, json_encode($result));
-        //             }
-        //             break;
-        //     }
-        // }
+            $userInfo = WsContext::get('user_info', []);
+            $memberId = $userInfo['member_id'] ?? 0;
+
+            switch ($path) {
+                // 检查订单状态
+                case 'checkOrderStatus':
+                    if (!empty($params['order_no'])) {
+                        $orderNo = $params['order_no'];
+                        $result = $this->stripeService->getOrderStatus($orderNo);
+                        $server->push($fd, json_encode($result));
+                    }
+                    break;
+                // 查询会员信息
+                case 'getMemberInfo':
+                    $result = $this->memberService->getMemberInfo($memberId);
+                    $server->push($fd, json_encode($result));
+                    break;
+            }
+        }
     }
 
     // 连接关闭

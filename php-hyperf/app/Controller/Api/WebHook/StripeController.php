@@ -14,6 +14,7 @@ use Hyperf\HttpServer\Contract\ResponseInterface;
 use Stripe\Webhook;
 use Stripe\Exception\SignatureVerificationException;
 use App\Constants\OrderCode;
+use App\Constants\WebSocketCode;
 use App\Service\LoggerService;
 use App\Service\WebSocketPushService;
 use App\Service\Api\Notice\EmailService;
@@ -217,6 +218,7 @@ class StripeController
                         'order_no' => $orderNo,
                         'change_points' => $changePoints,
                     ],
+                    WebSocketCode::TYPE_PAYMENT_SUCCESSFUL,
                     'Payment successful',
                     'Stripe Webhook 发送支付成功',
                 );

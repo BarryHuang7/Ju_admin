@@ -41,12 +41,4 @@ class StripeController extends AbstractController
             'status' => 200,
         ]);
     }
-
-    /**
-     * 查询订单支付状态
-     */
-    public function getOrderStatus(string $orderNo): array
-    {
-        return $this->stripeService->getOrderStatus($orderNo);
-    }
 }

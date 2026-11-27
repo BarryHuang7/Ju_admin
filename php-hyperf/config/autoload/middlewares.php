@@ -11,6 +11,8 @@ declare(strict_types=1);
  */
 return [
     'http' => [
+        // 令牌桶
+        \App\Middleware\RateLimitMiddleware::class,
         // 拦截器
         \App\Middleware\AuthMiddleware::class,
         // 验证器

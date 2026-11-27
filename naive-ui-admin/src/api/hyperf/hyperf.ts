@@ -29,3 +29,13 @@ export function flashSaleProductsByHyperf() {
     },
   });
 }
+
+export function createCheckoutSession() {
+  return httpHyperf.request({
+    url: '/create-checkout-session',
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+}

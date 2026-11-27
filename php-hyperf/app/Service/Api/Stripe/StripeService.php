@@ -16,6 +16,7 @@ use App\Model\StripeJson;
 use App\Model\MemberOrderDetail;
 use App\Constants\AuthCode;
 use App\Constants\OrderCode;
+use App\Constants\WebSocketCode;
 use App\Service\UtilsService;
 use App\Service\LoggerService;
 use App\Service\Api\Notice\EmailService;
@@ -330,6 +331,7 @@ class StripeService
 
             return [
                 'code' => 200,
+                'type' => WebSocketCode::TYPE_ORDER_STATUS,
                 'data' => [
                     'order_no' => $orderNo,
                     'payment_status' => $paymentStatus,

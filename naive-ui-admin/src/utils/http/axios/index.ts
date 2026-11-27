@@ -128,7 +128,7 @@ const transform: AxiosTransform = {
         break;
       // 请求失败
       default:
-        // $message.error(errorMsg ?? '请求失败！');
+        $message.error(errorMsg ?? '请求失败！');
         break;
     }
     // throw new Error(errorMsg);

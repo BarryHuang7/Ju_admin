@@ -55,6 +55,9 @@ export const useUserStore = defineStore({
     setUserInfo(info) {
       this.info = info;
     },
+    setUserPoints(points) {
+      this.info.member.points = points;
+    },
     // 登录
     async login(userInfo, headerVerifyCode) {
       try {
