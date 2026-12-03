@@ -1,8 +1,11 @@
+import { PageEnum } from '@/enums/pageEnum';
+import { storage } from '@/utils/Storage';
+
 export function checkStatus(status: number, msg: string): void {
   const $message = window['$message'];
   switch (status) {
     case 400:
-      $message.error(msg);
+      if (msg) $message.error(msg);
       break;
     // 401: 未登录
     // 未登录则跳转登录页面，并携带当前页面的路径
@@ -11,7 +14,21 @@ export function checkStatus(status: number, msg: string): void {
       $message.error('用户没有权限（令牌、用户名、密码错误）!');
       break;
     case 403:
-      $message.error('用户得到授权，但是访问是被禁止的。!');
+      $message.error('用户得到授权，但是访问是被禁止的!');
+      const LoginPath = PageEnum.BASE_LOGIN;
+      window['$dialog'].warning({
+        title: '提示',
+        content: '请重新登录!',
+        positiveText: '确定',
+        //negativeText: '取消',
+        closable: false,
+        maskClosable: false,
+        onPositiveClick: () => {
+          storage.clear();
+          window.location.href = '/#' + LoginPath;
+        },
+        onNegativeClick: () => {},
+      });
       break;
     // 404请求不存在
     case 404:

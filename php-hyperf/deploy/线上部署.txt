@@ -55,20 +55,39 @@ sudo apt install nginx -y
 sudo systemctl status nginx
 sudo systemctl restart nginx
 
-配置文件 /etc/nginx/sites-available
+# 设置私钥：所有者 root，组为 root，权限 640
+# sudo chown root:root /etc/nginx/ssl/server.key
+# sudo chmod 640 /etc/nginx/ssl/server.key
+
+# 设置证书：所有者 root，组为 root，权限 640 或 644
+# sudo chown root:root /etc/nginx/ssl/server.crt
+# sudo chmod 644 /etc/nginx/ssl/server.crt
+
+# 配置文件 /etc/nginx/sites-available
+
 server {
   listen 80;
-  server_name localhost;
-  
-  location /api {
-    proxy_pass http://localhost:9501/api;
+  server_name hjpl.cn www.hjpl.cn;
+  return 301 https://$host$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  server_name hjpl.cn www.hjpl.cn;
+
+  ssl_certificate     /etc/nginx/ssl/scs1794894461329_hjpl.cn_server.crt;
+  ssl_certificate_key /etc/nginx/ssl/scs1794894461329_hjpl.cn_server.key;
+
+  location /api/ {
+    proxy_pass http://127.0.0.1:9501;   # 确认后端路径
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
   }
 
   location /websocket {
-    proxy_pass http://localhost:9502/websocket;
+    proxy_pass http://127.0.0.1:9502;   # 确认后端路径
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";

@@ -51,6 +51,7 @@
           </n-button> -->
           <!-- <n-button type="info" @click="skip(7)" class="mt-20 md:mt-10 mr-10">视频</n-button> -->
           <n-button type="info" @click="skip(9)" class="mt-20 md:mt-10 mr-10">Stripe支付</n-button>
+          <n-button type="info" @click="skip(10)" class="mt-20 md:mt-10 mr-10">五子棋对战</n-button>
           <n-button type="info" @click="skip(8)" class="mt-20 md:mt-10 mr-10">测试Go接口</n-button>
         </div>
 
@@ -218,6 +219,9 @@
         break;
       case 9:
         router.push('/stripe/index');
+        break;
+      case 10:
+        router.push('/gobang/index');
         break;
     }
   };

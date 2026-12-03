@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Constants\WebSocketCode;
+use App\Constants\GobangCode;
 use Hyperf\Contract\ConfigInterface;
 use Hyperf\Redis\Redis;
 use Throwable;
@@ -200,6 +201,13 @@ class WebSocketService
         if ($current !== false && $current !== null && $current === $field) {
             $client->hDel(WebSocketCode::WEBSOCKET_USERS, (string) $memberId);
         }
+
+        // 五子棋
+        $roomNumber = $client->hGet(GobangCode::ROOM_LIST, (string) $memberId);
+        $client->sRem(GobangCode::ROOM_LIST, $roomNumber);
+        $client->del(GobangCode::ROOM_INFO . $roomNumber);
+        $client->hDel(GobangCode::ROOM_LIST, (string) $memberId);
+        $client->sRem(GobangCode::ALL_ROOM_LIST, $roomNumber);
 
         return 1;
     }

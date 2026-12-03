@@ -14,6 +14,7 @@ use Throwable;
 use App\Constants\WebSocketCode;
 use App\Service\Api\Stripe\StripeService;
 use App\Service\Api\Member\MemberService;
+use App\Service\Api\Game\GobangService;
 use App\Service\LoggerService;
 use App\Service\UtilsService;
 use App\Service\WebSocketService;
@@ -25,6 +26,9 @@ class WebSocketController implements OnMessageInterface, OnOpenInterface, OnClos
 
     #[Inject]
     protected MemberService $memberService;
+
+    #[Inject]
+    protected GobangService $gobangService;
 
     #[Inject]
     protected LoggerService $loggerService;
@@ -86,26 +90,40 @@ class WebSocketController implements OnMessageInterface, OnOpenInterface, OnClos
 
         // 兜底轮询接口
         $dataArray = json_decode($data, true);
-        if (!empty($dataArray['path']) && !empty($dataArray['params'])) {
+        if (!empty($dataArray['path'])) {
             $path = $dataArray['path'];
-            $params = $dataArray['params'];
 
             $userInfo = WsContext::get('user_info', []);
             $memberId = $userInfo['member_id'] ?? 0;
+            $memberName = $userInfo['member_name'] ?? '';
 
             switch ($path) {
                 // 检查订单状态
                 case 'checkOrderStatus':
-                    if (!empty($params['order_no'])) {
-                        $orderNo = $params['order_no'];
-                        $result = $this->stripeService->getOrderStatus($orderNo);
-                        $server->push($fd, json_encode($result));
+                    if (!empty($dataArray['params'])) {
+                        $params = $dataArray['params'];
+
+                        if (!empty($params['order_no'])) {
+                            $orderNo = $params['order_no'];
+                            $result = $this->stripeService->getOrderStatus($orderNo);
+                            $server->push($fd, json_encode($result));
+                        }
                     }
                     break;
                 // 查询会员信息
                 case 'getMemberInfo':
                     $result = $this->memberService->getMemberInfo($memberId);
                     $server->push($fd, json_encode($result));
+                    break;
+                // 五子棋
+                case 'gobang':
+                    if (!empty($dataArray['params'])) {
+                        $params = $dataArray['params'];
+
+                        $result = $this->gobangService->distributionHandle($fd, $memberId, $memberName, $params);
+
+                        $server->push($fd, json_encode($result));
+                    }
                     break;
             }
         }

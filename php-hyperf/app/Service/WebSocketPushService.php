@@ -25,14 +25,15 @@ class WebSocketPushService
 
     /**
      * 推送消息给指定用户
-     * @param int $memberId
-     * @param array $data
-     * @param int $type
-     * @param string $msg
-     * @param string $logMsg
+     * @param int $memberId 会员id
+     * @param int $code 响应码
+     * @param array $data 数据
+     * @param int $type 当前消息的类型
+     * @param string $msg 消息
+     * @param string $logMsg 日志消息
      * @return void
      */
-    public function pushToUser(int $memberId, array $data, int $type, string $msg = '', string $logMsg = ''): void
+    public function pushToUser(int $memberId, int $code, array $data, int $type, string $msg = '', string $logMsg = ''): void
     {
         try {
             $target = $this->redis->hGet(WebSocketCode::WEBSOCKET_USERS, (string) $memberId);
@@ -42,7 +43,7 @@ class WebSocketPushService
                 $fd = WebSocketService::parseField((string) $target)['fd'];
 
                 $this->sender->push($fd, json_encode([
-                    'code' => 200,
+                    'code' => $code,
                     'data' => $data,
                     'type' => $type,
                     'msg' => $msg,

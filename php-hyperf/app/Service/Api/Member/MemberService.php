@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\Api\Member;
 
-use App\Exception\BusinessException;
 use App\Model\Member;
 use App\Service\LoggerService;
 use App\Constants\WebSocketCode;
@@ -31,23 +30,31 @@ class MemberService
                 ->toArray();
 
             if (!$member) {
-                throw new BusinessException(401, '用户不存在');
+                return [
+                    'code' => WebSocketCode::CODE_WEBSOCKET_ERROR,
+                    'data' => [],
+                    'type' => WebSocketCode::TYPE_MEMBER_INFO,
+                    'msg' => '用户不存在',
+                ];
             }
 
             return [
-                'code' => 200,
-                'type' => WebSocketCode::TYPE_MEMBER_INFO,
+                'code' => WebSocketCode::CODE_WEBSOCKET_SUCCESS,
                 'data' => $member,
+                'type' => WebSocketCode::TYPE_MEMBER_INFO,
                 'msg' => 'Success',
             ];
-        } catch (BusinessException $e) {
-            throw $e;
         } catch (Throwable $e) {
             $this->loggerService->error('查询会员信息失败', [
                 'memberId' => $memberId,
                 'error' => $e->getMessage(),
             ]);
-            throw new BusinessException(500, '查询会员信息失败，请稍后重试');
+            return [
+                'code' => WebSocketCode::CODE_SERVER_ERROR,
+                'data' => [],
+                'type' => WebSocketCode::TYPE_MEMBER_INFO,
+                'msg' => $e->getMessage(),
+            ];
         }
     }
 }

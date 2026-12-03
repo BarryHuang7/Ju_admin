@@ -159,7 +159,7 @@
       const { getNavMode, getNavTheme, getHeaderSetting, getMenuSetting, getCrumbsSetting } =
         useProjectSetting();
 
-      const username = userStore?.info.member.member_name || '';
+      const username = userStore?.info?.member_name || '';
 
       const drawerSetting = ref();
 

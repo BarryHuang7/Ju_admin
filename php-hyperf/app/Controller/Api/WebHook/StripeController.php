@@ -214,6 +214,7 @@ class StripeController
                 // 发送websocket给前端
                 $this->webSocketPushService->pushToUser(
                     (int) $memberId,
+                    WebSocketCode::CODE_WEBSOCKET_SUCCESS,
                     [
                         'order_no' => $orderNo,
                         'change_points' => $changePoints,

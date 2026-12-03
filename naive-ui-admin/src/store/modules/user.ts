@@ -3,8 +3,9 @@ import { store } from '@/store';
 import { ACCESS_TOKEN, CURRENT_USER, IS_LOCKSCREEN } from '@/store/mutation-types';
 import { ResultEnum } from '@/enums/httpEnum';
 
-import { getUserInfo, login, getVerificationCode, logout } from '@/api/system/user';
+import { login, getVerificationCode, logout } from '@/api/system/user';
 import { storage } from '@/utils/Storage';
+import { useWebSocketStore } from '@/store/modules/websocket';
 
 export interface IUserState {
   token: string;
@@ -56,7 +57,7 @@ export const useUserStore = defineStore({
       this.info = info;
     },
     setUserPoints(points) {
-      this.info.member.points = points;
+      this.info.points = points;
     },
     // 登录
     async login(userInfo, headerVerifyCode) {
@@ -66,10 +67,12 @@ export const useUserStore = defineStore({
         if (code === ResultEnum.SUCCESS) {
           const ex = 2 * 60 * 60;
           storage.set(ACCESS_TOKEN, data.token, ex);
-          storage.set(CURRENT_USER, data, ex);
+          storage.set(CURRENT_USER, data.member, ex);
           storage.set(IS_LOCKSCREEN, false);
           this.setToken(data.token);
           this.setUserInfo(data.member);
+          const wsStore = useWebSocketStore();
+          wsStore.connect(data.token);
         }
         return Promise.resolve(response);
       } catch (e) {

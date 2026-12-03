@@ -128,7 +128,7 @@ const transform: AxiosTransform = {
         break;
       // 请求失败
       default:
-        $message.error(errorMsg ?? '请求失败！');
+        // $message.error(errorMsg ?? '请求失败！');
         break;
     }
     // throw new Error(errorMsg);
@@ -209,7 +209,11 @@ const transform: AxiosTransform = {
     const { response, code, message } = error || {};
     // TODO 此处要根据后端接口返回格式修改
     const msg: string =
-      response && response.data && response.data.message ? response.data.message : '';
+      response && response.data && response.data.message
+        ? response.data.message
+        : response.data.msg
+        ? response.data.msg
+        : '';
     const err: string = error.toString();
     try {
       if (code === 'ECONNABORTED' && message.indexOf('timeout') !== -1) {
@@ -241,6 +245,13 @@ const transform: AxiosTransform = {
     }
     //return Promise.reject(error);
     return Promise.reject(response?.data);
+  },
+
+  /**
+   * @description: 请求异常处理
+   */
+  requestCatch: (error: any) => {
+    return error;
   },
 };
 

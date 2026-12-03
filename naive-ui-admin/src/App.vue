@@ -25,12 +25,16 @@
   import { useRoute } from 'vue-router';
   import { useDesignSettingStore } from '@/store/modules/designSetting';
   import { lighten } from '@/utils/index';
+  import { useWebSocketStore } from '@/store/modules/websocket';
+  import { useUserStore } from '@/store/modules/user';
 
   const route = useRoute();
   const useLockscreen = useLockscreenStore();
   const designStore = useDesignSettingStore();
   const isLock = computed(() => useLockscreen.isLock);
   const lockTime = computed(() => useLockscreen.lockTime);
+  const userStore = useUserStore();
+  const wsStore = useWebSocketStore();
 
   /**
    * @type import('naive-ui').GlobalThemeOverrides
@@ -75,10 +79,15 @@
 
   onMounted(() => {
     document.addEventListener('mousedown', timekeeping);
+
+    const token = userStore.getToken;
+    if (token) wsStore.connect(token);
   });
 
   onUnmounted(() => {
     document.removeEventListener('mousedown', timekeeping);
+
+    wsStore.close();
   });
 </script>
 

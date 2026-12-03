@@ -308,8 +308,9 @@ class StripeService
         try {
             if (empty($orderNo)) {
                 return [
-                    'code' => 400,
+                    'code' => WebSocketCode::CODE_WEBSOCKET_ERROR,
                     'data' => ['order_no' => $orderNo],
+                    'type' => WebSocketCode::TYPE_ORDER_STATUS,
                     'msg' => '缺少订单编号',
                 ];
             }
@@ -321,8 +322,9 @@ class StripeService
             if ($master === null) {
                 $this->loggerService->warning('查询积分订单状态：订单不存在', ['order_no' => $orderNo]);
                 return [
-                    'code' => 400,
+                    'code' => WebSocketCode::CODE_WEBSOCKET_ERROR,
                     'data' => ['order_no' => $orderNo],
+                    'type' => WebSocketCode::TYPE_ORDER_STATUS,
                     'msg' => '订单不存在',
                 ];
             }
@@ -330,8 +332,7 @@ class StripeService
             $paymentStatus = (int) $master->payment_status;
 
             return [
-                'code' => 200,
-                'type' => WebSocketCode::TYPE_ORDER_STATUS,
+                'code' => WebSocketCode::CODE_WEBSOCKET_SUCCESS,
                 'data' => [
                     'order_no' => $orderNo,
                     'payment_status' => $paymentStatus,
@@ -339,6 +340,7 @@ class StripeService
                     'stripe_checkout_url' => (string) $master->stripe_checkout_url,
                     'created_at' => $master->created_at ? $master->created_at->toDateTimeString() : '',
                 ],
+                'type' => WebSocketCode::TYPE_ORDER_STATUS,
                 'msg' => 'Success'
             ];
         } catch (Throwable $e) {
@@ -347,8 +349,9 @@ class StripeService
                 'error' => $e->getMessage(),
             ]);
             return [
-                'code' => 500,
+                'code' => WebSocketCode::CODE_SERVER_ERROR,
                 'data' => ['order_no' => $orderNo],
+                'type' => WebSocketCode::TYPE_ORDER_STATUS,
                 'msg' => '查询订单状态失败，请稍后重试',
             ];
         }
